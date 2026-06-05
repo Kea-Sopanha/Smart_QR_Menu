@@ -1,7 +1,10 @@
 import React from 'react';
 import { formatPrice } from '../../utils/helpers';
+import { getItemImageUrl } from '../../utils/imageMap';
 
 function ItemCard({ item, onAddToCart }) {
+  const imageUrl = getItemImageUrl(item);
+
   return (
     <div className="card h-100">
       <div
@@ -15,14 +18,19 @@ function ItemCard({ item, onAddToCart }) {
           fontSize: '2rem',
         }}
       >
-        {item.image_url ? (
+        {imageUrl ? (
           <img
-            src={item.image_url}
+            src={imageUrl}
             alt={item.name}
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
+            }}
+            onError={(e) => {
+              // Fallback if image fails to load
+              e.target.style.display = 'none';
+              e.target.parentElement.innerHTML = '🍽️';
             }}
           />
         ) : (

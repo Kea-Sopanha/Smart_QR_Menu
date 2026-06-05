@@ -1,6 +1,6 @@
 // Color scheme
 export const COLORS = {
-  primary: '#ff6b35',
+  primary: 'lch(92.76% 92.27 98.33 / 0.937)',
   secondary: '#f7931e',
   success: '#28a745',
   danger: '#dc3545',

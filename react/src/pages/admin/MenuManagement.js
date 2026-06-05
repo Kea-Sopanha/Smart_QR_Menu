@@ -202,14 +202,14 @@ function MenuManagement() {
                 </div>
 
                 <div className="mb-3">
-                  <label className="form-label">Image URL</label>
+                  <label className="form-label">Image URL (optional)</label>
                   <input
                     type="text"
                     className="form-control"
                     name="image_url"
                     value={formData.image_url}
                     onChange={handleInputChange}
-                    placeholder="https://..."
+                    placeholder="Leave blank to use category image"
                   />
                 </div>
 
